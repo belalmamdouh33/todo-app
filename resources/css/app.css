@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+/* الخط العربي من جوجل فونتس بيتحمّل من الـ layout */
+
+@theme {
+    --font-sans: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+
+    /* لوحة الألوان الخاصة بالتطبيق */
+    --color-brand-50: #eef0fe;
+    --color-brand-100: #dfe1fd;
+    --color-brand-500: #5b4be1;
+    --color-brand-600: #4c3ccf;
+    --color-brand-700: #3f31ad;
+    --color-ink: #141826;
+    --color-muted: #6b7280;
+    --color-canvas: #f4f5fb;
+    --color-line: #e6e7f0;
+    --color-success: #12a150;
+    --color-danger: #e5484d;
+}
+
+body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* شيكبوكس مخصص فيه حركة صغيرة عند التعليم */
+.check-box {
+    transition: all 0.18s ease;
+}
+.check-box svg {
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.18s ease;
+}
+.check-box.is-done svg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* شطب النص لما المهمة تتعمل */
+.task-done-text {
+    text-decoration: line-through;
+    color: var(--color-muted);
+}
+
+/* احترام مستخدمي reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
